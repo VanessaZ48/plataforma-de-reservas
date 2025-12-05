@@ -1,57 +1,38 @@
-# 🗓️ Plataforma de Reservas - Barbería/Spa/Peluquería
+# Plataforma de Reservas - Barbería/Spa/Peluquería
 
-Un sistema profesional y moderno de gestión de reservas para negocios locales como barberías, spas y peluquerías.
+Un sistema para gestionar reservas de negocios como barberías, spas y peluquerías.
 
 **Desarrollado con:** Laravel 10 | Bootstrap 5 | MySQL | Chart.js
 
 ---
 
-## ✨ Características
+##  Características
 
 ### Para Clientes
-- ✅ Registro e inicio de sesión seguro
-- ✅ Crear, ver y cancelar reservas
-- ✅ Ver horarios disponibles en tiempo real
-- ✅ Historial de reservas completadas
-- ✅ Dashboard personalizado con estadísticas
+- Registro e inicio de sesión seguro
+- Crear, ver y cancelar reservas
+- Ver horarios disponibles en tiempo real
+- Historial de reservas completadas
+- Dashboard personalizado con estadísticas
 
 ### Para Administradores
-- ✅ Dashboard con estadísticas generales
-- ✅ Crear, editar y eliminar servicios
-- ✅ Gestión completa de reservas
-- ✅ Cambiar estado de reservas (pendiente, confirmada, completada, cancelada)
-- ✅ Gráficos de reservas mensuales
-- ✅ Identificación de servicios más solicitados
+- Dashboard con estadísticas generales
+- Crear, editar y eliminar servicios
+- Gestión completa de reservas
+- Cambiar estado de reservas (pendiente, confirmada, completada, cancelada)
+- Gráficos de reservas mensuales
+- Identificación de servicios más solicitados
 
-### Generales
-- ✅ Diseño responsivo (Mobile-first)
-- ✅ Interfaz moderna con Bootstrap 5
-- ✅ Validaciones en cliente y servidor
-- ✅ Sistema de roles (usuario/admin)
-- ✅ Middleware de autenticación y autorización
-- ✅ Código limpio y documentado
 
----
 
-## 📋 Requisitos Previos
-
-Antes de instalar, asegúrate de tener:
-
-- **PHP** >= 8.1
-- **Composer** (https://getcomposer.org/)
-- **MySQL** >= 5.7 o compatible
-- **Node.js** y npm (opcional, para compilar assets)
-- **Git** (para versionamiento)
-
----
-
-## 🚀 Instalación
+## Instalación
 
 ### Paso 1: Clonar o Descargar el Proyecto
 
 ```bash
 # Si usas Git:
-git clone https://github.com/tuusuario/plataforma-reservas.git
+git clone https://github.com/VanessaZ48/plataforma-de-reservas
+
 cd plataforma-reservas
 
 # O descarga el archivo ZIP y extrae en:
@@ -128,7 +109,7 @@ php artisan db:seed
 
 ---
 
-## ▶️ Ejecutar la Aplicación
+## Ejecutar la Aplicación
 
 ### Opción 1: Servidor de Desarrollo de Laravel (Recomendado)
 
@@ -151,7 +132,7 @@ Similar a XAMPP, coloca en `www` o `htdocs` según tu instalación.
 
 ---
 
-## 🔐 Datos de Prueba
+## Datos de Prueba
 
 Después de ejecutar `php artisan db:seed`, puedes acceder con:
 
@@ -169,57 +150,9 @@ Contraseña: password123
 
 Puedes cambiar estos datos editando `database/seeders/DatabaseSeeder.php`
 
----
 
-## 📁 Estructura del Proyecto
 
-```
-plataforma-reservas/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/        # Controladores (lógica de la app)
-│   │   │   ├── AuthController.php
-│   │   │   ├── DashboardController.php
-│   │   │   ├── ServiceController.php
-│   │   │   └── ReservationController.php
-│   │   └── Middleware/         # Middlewares de autenticación
-│   │       ├── AdminOnly.php
-│   │       └── RedirectIfAuthenticated.php
-│   └── Models/                 # Modelos (interacción BD)
-│       ├── User.php
-│       ├── Service.php
-│       ├── Reservation.php
-│       └── Schedule.php
-├── database/
-│   ├── migrations/             # Migraciones (estructura BD)
-│   ├── seeders/                # Seeders (datos iniciales)
-│   └── factories/              # Factories (datos de prueba)
-├── resources/
-│   └── views/                  # Vistas Blade
-│       ├── layouts/
-│       ├── auth/               # Login/Registro
-│       ├── dashboard/          # Dashboards
-│       ├── admin/              # Vistas admin
-│       └── user/               # Vistas usuario
-├── routes/
-│   ├── web.php                 # Rutas de la aplicación
-│   └── api.php                 # Rutas API (si aplica)
-├── public/
-│   ├── css/
-│   │   └── style.css          # Estilos personalizados
-│   └── js/
-│       └── main.js            # JavaScript personalizado
-├── config/
-│   ├── app.php                # Configuración general
-│   ├── database.php           # Configuración BD
-│   └── ...
-├── .env.example               # Ejemplo de variables de entorno
-└── composer.json              # Dependencias de PHP
-```
-
----
-
-## 🗄️ Base de Datos
+## Base de Datos
 
 ### Tablas Principales
 
@@ -273,229 +206,3 @@ Horarios de atención del negocio.
 - is_available: Abierto (true/false)
 ```
 
----
-
-## 🔧 Configuración Avanzada
-
-### Cambiar Zona Horaria
-
-Edita `config/app.php`:
-
-```php
-'timezone' => 'America/Mexico_City', // Cambia según tu región
-```
-
-Zonas horarias comunes:
-- `America/Mexico_City` - México
-- `America/Argentina/Buenos_Aires` - Argentina
-- `America/Bogota` - Colombia
-- `America/Lima` - Perú
-- `Europe/Madrid` - España
-
-### Cambiar Idioma
-
-Edita `config/app.php`:
-
-```php
-'locale' => 'es', // Español
-'fallback_locale' => 'es',
-'faker_locale' => 'es_ES',
-```
-
-### Configurar Correo Electrónico
-
-Edita `.env`:
-
-```env
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.mailtrap.io
-MAIL_PORT=465
-MAIL_USERNAME=tuusuario
-MAIL_PASSWORD=tucontraseña
-MAIL_ENCRYPTION=tls
-```
-
----
-
-## 📝 Comandos Útiles
-
-```bash
-# Ver estado de la aplicación
-php artisan tinker
-
-# Crear un nuevo controlador
-php artisan make:controller NombreController
-
-# Crear un nuevo modelo
-php artisan make:model NombreModel
-
-# Crear una nueva migración
-php artisan make:migration create_table_name
-
-# Revertir última migración
-php artisan migrate:rollback
-
-# Resetear y re-ejecutar migraciones
-php artisan migrate:fresh
-php artisan migrate:fresh --seed
-
-# Limpiar cachés
-php artisan cache:clear
-php artisan config:clear
-php artisan route:clear
-
-# Ver rutas registradas
-php artisan route:list
-
-# Abrir consola interactiva
-php artisan tinker
-```
-
----
-
-## 🐛 Solución de Problemas
-
-### Error: "SQLSTATE[HY000] [2002]"
-**Problema:** No se puede conectar a la base de datos.
-
-**Solución:**
-1. Verifica que MySQL está corriendo
-2. Verifica credenciales en `.env`
-3. Asegúrate de que la BD existe: `CREATE DATABASE reservas_db;`
-
-### Error: "Class 'App\Models\User' not found"
-**Problema:** Los modelos no se cargan correctamente.
-
-**Solución:**
-```bash
-composer dump-autoload
-```
-
-### Error: "No application encryption key has been specified"
-**Problema:** Falta la clave de encriptación.
-
-**Solución:**
-```bash
-php artisan key:generate
-```
-
-### Error: "Target class controller does not exist"
-**Problema:** Controlador no encontrado.
-
-**Solución:**
-```bash
-composer dump-autoload
-php artisan route:clear
-php artisan cache:clear
-```
-
-### Página en blanco o 500 error
-**Solución:**
-1. Verifica `storage/logs/laravel.log`
-2. Activa debug en `.env`: `APP_DEBUG=true`
-3. Ejecuta: `php artisan config:clear`
-
----
-
-## 🚢 Desplegar a Producción
-
-### Preparativos
-
-1. **Cambiar a entorno producción** en `.env`:
-```env
-APP_ENV=production
-APP_DEBUG=false
-```
-
-2. **Generar clave** (si no existe):
-```bash
-php artisan key:generate
-```
-
-3. **Compilar assets**:
-```bash
-npm run build
-```
-
-4. **Caché de configuración**:
-```bash
-php artisan config:cache
-php artisan route:cache
-```
-
-5. **Permisos de carpeta storage**:
-```bash
-chmod -R 775 storage bootstrap/cache
-```
-
-### Plataformas Recomendadas
-
-- **Heroku** - PaaS gratuito
-- **DigitalOcean** - VPS económico
-- **Vercel** - Hosting estático
-- **AWS** - Escalabilidad
-- **Railway** - Modern PaaS
-
----
-
-## 📚 Documentación Oficial
-
-- [Laravel](https://laravel.com/docs)
-- [Bootstrap 5](https://getbootstrap.com/docs/5.0/)
-- [Chart.js](https://www.chartjs.org/)
-- [MySQL](https://dev.mysql.com/doc/)
-
----
-
-## 🤝 Contribuciones
-
-¡Las contribuciones son bienvenidas! Por favor:
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
-
----
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver archivo `LICENSE` para más detalles.
-
----
-
-## 👨‍💻 Desarrollado por
-
-**Junior Developer** 
-Plataforma de Reservas v1.0
-Año: 2024
-
----
-
-## 📞 Soporte
-
-¿Tienes problemas? Opciones disponibles:
-
-- 📧 Email: soporte@reservas.local
-- 🐛 Issues en GitHub
-- 💬 Contacto directo
-
----
-
-## 🎯 Roadmap Futuro
-
-- [ ] Notificaciones por email/SMS
-- [ ] Integración con pasarela de pago
-- [ ] Sistema de evaluaciones/reseñas
-- [ ] Recordatorios de reservas
-- [ ] Descuentos y códigos promocionales
-- [ ] Exportar reportes en PDF
-- [ ] App móvil (React Native)
-- [ ] Integración con Google Calendar
-- [ ] Sistema de empleados/especialistas
-- [ ] Disponibilidad por empleado
-
----
-
-**¡Gracias por usar Plataforma de Reservas! 🎉**
